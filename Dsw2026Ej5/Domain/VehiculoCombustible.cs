@@ -26,8 +26,22 @@ public class VehiculoCombustible: Vehiculo
         return litrosExtra;
     }
 
+    public int calcularEdad()
+    {
+        int edad = 2026-GetAnio();
+        return edad;
+    }
     public override double CalcularConsumo(double kilometros)
     {
-        return kilometros * kilometrosPorLitro;
+        int edad = calcularEdad();
+        double consumoBase = kilometros / kilometrosPorLitro;
+        double litrosTotales = consumoBase; ;
+        if (edad>5)
+        {
+            double penalizacion = (kilometros / 15) * litrosExtra;
+            litrosTotales = consumoBase + penalizacion;
+
+        }
+        return Math.Round(litrosTotales,2);
     }
 }
